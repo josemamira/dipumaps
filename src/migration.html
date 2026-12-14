@@ -71,29 +71,32 @@
     <link rel="stylesheet" href="js/leaflet_1.9.4/leaflet.css">
     <script src="js/leaflet_1.9.4/leaflet.js"></script>
     <script src='./js/leaflet.migrationLayer.js'></script>
+	<script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
     <script>
         var map = L.map('map').setView([30, 0], 3);
+		var light = L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
+		var dark =  L.tileLayer.providerESP("IDErioja.Oscuro").addTo(map);
 	// layers xyz    
-	var light = L.tileLayer('http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.pn',{
+	/*var light = L.tileLayer('http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.pn',{
 	   attribution:'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>',
 	   subdomains: 'abcd',
 	   maxZoom: 20,
 	   minZoom: 0
 	 });   
-	light.addTo(map);    
+	light.addTo(map);   */ 
 	    
-	var dark = L.tileLayer('http://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+	/*var dark = L.tileLayer('http://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
 	   attribution:'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>',
 	   subdomains: 'abcd',
 	   maxZoom: 20,
 	   minZoom: 0
 	 });   
-	 dark.addTo(map);  
+	 dark.addTo(map);  */
         
     // Control de capas    
 	var baseLayers = {		
-		"Carto Dark": dark,
-		"Carto Light": light
+		"IGN Dark": dark,
+		"IGN Light": light
 	};
 	L.control.layers(baseLayers).addTo(map); 
 	
